@@ -69,7 +69,10 @@ class LegalEntityRepository(IGenericRepository[int, LegalEntity]):
     def delete(self, entity_id: int) -> None:
         with self.__db_connection as db:
             try:
-                db.session.query(LegalEntity).filter(LegalEntity.id == entity_id).delete()
+                rows = db.session.query(LegalEntity).filter(LegalEntity.id == entity_id).delete()
+                if rows == 0:
+                    raise EntityNotFoundError("Legal entity not found.")
+
                 db.session.commit()
             except Exception as e:
                 db.session.rollback()

@@ -12,3 +12,16 @@ class LegalEntity(Base):
     corporate_email = Column(String, nullable=False)
     category = Column(String, nullable=False)
     balance = Column(DECIMAL, nullable=False)
+
+    def __repr__(self):
+        return (
+            "LegalEntity("
+            f"id={self.id}, "
+            f"revenue={self.revenue}, "
+            f"age={self.age}, "
+            f"trade_name={self.trade_name}, "
+            f"mobile_phone={self.mobile_phone}, "
+            f"corporate_email={self.corporate_email}, "
+            f"category={self.category}, "
+            f"balance={self.balance})"
+        )
