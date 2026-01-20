@@ -12,3 +12,16 @@ class IndividualPerson(Base):
     email = Column(String, nullable=False)
     category = Column(String, nullable=False)
     balance = Column(DECIMAL, nullable=False)
+
+    def __repr__(self):
+        return (
+            "IndividualPerson("
+            f"id={self.id}"
+            f"monthly_income={self.monthly_income}"
+            f"age={self.age}"
+            f"full_name={self.full_name}"
+            f"mobile_phone={self.mobile_phone}"
+            f"email={self.email}"
+            f"category={self.category}"
+            f"balance={self.balance})"
+        )
