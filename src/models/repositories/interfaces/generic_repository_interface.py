@@ -30,7 +30,7 @@ class IGenericRepository(ABC, Generic[ID, Entity]):
     @abstractmethod
     def delete(self, entity_id: ID) -> None:
         """
-        Atualiza entidade
+        Deleta entidade
         
         Raises:
             EntityNotFound
