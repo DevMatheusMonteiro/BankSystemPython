@@ -39,5 +39,5 @@ class IGenericCrudController(ABC, Generic[ID]):
         Deleta entidade
         
         Raises:
-            EntityNotFound
+            HttpNotFound
         """
