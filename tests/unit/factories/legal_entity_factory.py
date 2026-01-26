@@ -3,7 +3,7 @@ from src.models.entities.legal_entity import LegalEntity
 
 class MockLegalEntityFactory:
     @staticmethod
-    def make_legal_entity(entity_id: int = 1) -> LegalEntity:
+    def make_legal_entity(entity_id: int = None) -> LegalEntity:
         entity = LegalEntity(
             revenue=1000,
             age=10,
@@ -14,6 +14,7 @@ class MockLegalEntityFactory:
             balance=500,
         )
 
-        entity.id = entity_id
+        if entity_id:
+            entity.id = entity_id
 
         return entity

@@ -1,4 +1,5 @@
 from typing import Generic, TypeVar
+from collections.abc import Iterable
 from abc import ABC, abstractmethod
 from src.models.repositories.interfaces.generic_repository_interface import IGenericRepository
 
@@ -31,7 +32,7 @@ class IGenericCrudService(ABC, Generic[Id, Entity]):
         """
 
     @abstractmethod
-    def find_all(self) -> Entity:
+    def find_all(self) -> Iterable[Entity]:
         """ Retorna uma lista de entidades """
 
     @abstractmethod

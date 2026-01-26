@@ -9,6 +9,7 @@ disable=
       C0209, # Consider using f-string
       E0015, # unrecognized-option
       R0903, # too-few-public-methods
+      R0801, # Similar lines in 2 files
 
 # Analyse import fallback blocks. This can be used to support both Python 2 and
 # 3 compatible code, which means that the block might have code that exists

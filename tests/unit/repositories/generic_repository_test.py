@@ -25,6 +25,15 @@ class GenericRepositoryTest:
         """
         return MockDBConnectionHandler(session=session_mock)
 
+    def test_create_success(self, db_connection):
+        entity = self.factory()
+        conn = db_connection
+        session = conn.session
+        repository = self.repository_class(conn)
+        repository.create(entity)
+        session.add.assert_called_once_with(entity)
+        session.commit.assert_called_once()
+
     def test_find_by_id_found(self, db_connection):
         entity = self.factory(1)
 
